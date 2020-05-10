@@ -4,6 +4,10 @@ For more information onto the databases structure you may open sql files in **ed
 
 # kanji.db
 
+## ER Diagram
+
+![ERDiagram](https://raw.githubusercontent.com/odrevet/edict_database/master/doc/Entity%20Relationship%20Diagram%20Expression-kanji.db.png)
+
 ## kanji table primary key
 
 the primary key of the kanji table is the kanji character. 
@@ -31,4 +35,8 @@ Those 6 kanji are added in the kanji table just after it's creation, by the **da
 
 A radical may be found in several kanji and a kanji may have several radicals, the table **kanji_radical** contains the correspondences between the kanjis and radicals. 
 
+# Expression.db 
 
+## ER Diagram
+
+![ER Diagram](https://raw.githubusercontent.com/odrevet/edict_database/master/doc/Entity%20Relationship%20Diagram%20Expression-expression.db.png)
