@@ -32,3 +32,17 @@ WHERE kanji.id="多" AND meaning.lang="eng";
 ```sql 
 SELECT * FROM radical ORDER BY stroke
 ```
+
+* Get Kanji from radicals
+
+For example, get all Kanji where radicals are 二 and 女
+
+For more radicals, intersect with as many wished radicals. 
+
+```sql
+SELECT id 
+FROM kanji 
+WHERE id IN(SELECT id_kanji FROM kanji_radical WHERE id_radical = "二" INTERSECT 
+            SELECT id_kanji FROM kanji_radical WHERE id_radical = "女"
+);
+```
