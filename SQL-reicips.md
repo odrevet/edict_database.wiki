@@ -30,7 +30,7 @@ WHERE kanji.id="多" AND meaning.lang="eng";
 * List all radicals 
 
 ```sql 
-SELECT * FROM radical ORDER BY stroke
+SELECT * FROM radical ORDER BY stroke;
 ```
 
 * Get Kanji from radicals
