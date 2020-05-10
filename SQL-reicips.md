@@ -26,3 +26,9 @@ LEFT JOIN kun_yomi ON kun_yomi.id_kanji = kanji.id
 LEFT JOIN meaning ON meaning.id_kanji = kanji.id 
 WHERE kanji.id="多" AND meaning.lang="eng";
 ```
+
+* List all radicals 
+
+```sql 
+SELECT * FROM radical ORDER BY stroke
+```
