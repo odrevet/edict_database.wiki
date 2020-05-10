@@ -29,6 +29,10 @@ WHERE kanji.id="多" AND meaning.lang="eng";
 
 * List all radicals 
 
+radical is a view of the kanji table, so we can have as many info on radicals as kanji. 
+
+For example, we can order by radicals by stroke
+
 ```sql 
 SELECT * FROM radical ORDER BY stroke;
 ```
