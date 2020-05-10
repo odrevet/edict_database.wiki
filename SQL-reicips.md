@@ -36,6 +36,16 @@ For example, we can order by stroke
 ```sql 
 SELECT * FROM radical ORDER BY stroke;
 ```
+* Get radical from kanji 
+
+For example, get radicals for the 思 kanji 
+
+```sql
+SELECT radical.* 
+FROM radical 
+JOIN kanji_radical ON kanji_radical.id_radical = radical.id 
+WHERE kanji_radical.id_kanji="思";
+```
 
 * Get Kanji from radicals
 
