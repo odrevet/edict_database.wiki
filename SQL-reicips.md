@@ -1,0 +1,28 @@
+# expression.db
+
+* Display Japanese reading and translations where the japanese reading contains "テスト"
+
+```sql 
+SELECT kanji, reading, glosses, pos, lang
+FROM expression e 
+JOIN sense s ON e.id = s.id_expression 
+WHERE reading LIKE "%テスト%";
+```
+
+# kanji.db
+
+* Radicals, on and kun readings and english meanings for a given kanji
+
+```sql 
+SELECT kanji.*, 
+GROUP_CONCAT(DISTINCT kanji_radical.id_radical) as radicals, 
+GROUP_CONCAT(DISTINCT on_yomi.reading) AS on_reading, 
+GROUP_CONCAT(DISTINCT kun_yomi.reading) AS kun_reading, 
+GROUP_CONCAT(DISTINCT meaning.meaning) AS meanings 
+FROM kanji 
+LEFT JOIN kanji_radical ON kanji.id = kanji_radical.id_kanji 
+LEFT JOIN on_yomi ON kanji.id = on_yomi.id_kanji 
+LEFT JOIN kun_yomi ON kun_yomi.id_kanji = kanji.id 
+LEFT JOIN meaning ON meaning.id_kanji = kanji.id 
+WHERE kanji.id="多" AND meaning.lang="eng";
+```
