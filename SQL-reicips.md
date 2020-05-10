@@ -31,7 +31,7 @@ WHERE kanji.id="多" AND meaning.lang="eng";
 
 radical is a view of the kanji table, so we can have as many info on radicals as kanji. 
 
-For example, we can order by radicals by stroke
+For example, we can order by stroke
 
 ```sql 
 SELECT * FROM radical ORDER BY stroke;
