@@ -9,6 +9,33 @@ JOIN sense s ON e.id = s.id_expression
 WHERE reading LIKE "%テスト%";
 ```
 
+* List available languages
+
+```sql
+SELECT DISTINCT lang FROM sense;
+```
+
+* Count japanese expressions
+
+```sql
+SELECT COUNT(id) FROM expression;
+```
+
+* Count Japanese expressions with French translation
+
+```sql
+SELECT COUNT (DISTINCT id_expression) FROM sense WHERE lang="fre";
+```
+
+* Count Japanese expression untranslated in French.
+
+```sql
+SELECT (
+           (SELECT COUNT(id) FROM expression) -
+           (SELECT COUNT (DISTINCT id_expression) FROM sense WHERE lang="fre")
+       );
+```
+
 # kanji.db
 
 * Radicals, on and kun readings and english meanings for a given kanji
