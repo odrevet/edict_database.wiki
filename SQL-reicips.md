@@ -11,7 +11,10 @@ gloss.gloss,
 FROM expression 
 JOIN sense ON id_expression = expression.id 
 JOIN gloss ON gloss.id_sense = sense.id 
-WHERE expression.id IN (SELECT sense.id_expression FROM sense JOIN gloss ON gloss.id_sense = sense.id WHERE gloss.gloss REGEXP "test") 
+WHERE expression.id IN (SELECT sense.id_expression 
+                        FROM sense 
+                        JOIN gloss ON gloss.id_sense = sense.id 
+                        WHERE gloss.gloss REGEXP "test") 
 and gloss.lang = 'eng' 
 ORDER BY expression.id;
 ```
