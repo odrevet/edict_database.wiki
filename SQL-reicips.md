@@ -7,7 +7,7 @@ SELECT expression.id as expression_id,
 expression.kanji, 
 expression.reading, 
 sense.pos, 
-gloss.gloss,
+gloss.gloss
 FROM expression 
 JOIN sense ON id_expression = expression.id 
 JOIN gloss ON gloss.id_sense = sense.id 
