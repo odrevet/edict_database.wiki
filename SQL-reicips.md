@@ -5,7 +5,6 @@
 ```sql
 SELECT entry.id AS entry_id,
        sense.id AS sense_id,
-
   (SELECT GROUP_CONCAT(reb)
    FROM r_ele
    WHERE r_ele.id_entry = entry.id
@@ -47,7 +46,6 @@ GROUP BY sense.id
 ```sql
 SELECT entry.id AS entry_id,
        sense.id AS sense_id,
-
   (SELECT GROUP_CONCAT(reb)
    FROM r_ele
    WHERE r_ele.id_entry = entry.id
