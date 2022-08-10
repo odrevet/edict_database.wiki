@@ -6,7 +6,7 @@ For more information onto the databases structure you may open sql files in **ed
 
 ## ER Diagram
 
-![ERDiagram](https://raw.githubusercontent.com/odrevet/edict_database/master/doc/ER kanji.png)
+![ERDiagram](https://raw.githubusercontent.com/odrevet/edict_database/master/doc/ER_kanji.png)
 
 ## kanji table primary key
 
@@ -39,4 +39,4 @@ A radical may be found in several kanji and a kanji may have several radicals, t
 
 ## ER Diagram
 
-![ER Diagram](https://raw.githubusercontent.com/odrevet/edict_database/master/doc/Entity%20Relationship%20Diagram-expression.db.png)
+![ER Diagram](https://raw.githubusercontent.com/odrevet/edict_database/master/doc/ER_expression.png)
