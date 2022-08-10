@@ -1,6 +1,87 @@
 # expression.db
 
-TODO
+## Search in english 
+
+```sql
+SELECT entry.id AS entry_id,
+       sense.id AS sense_id,
+
+  (SELECT GROUP_CONCAT(reb)
+   FROM r_ele
+   WHERE r_ele.id_entry = entry.id
+     AND r_ele.id NOT IN
+       (SELECT DISTINCT id_r_ele
+        FROM k_ele
+        WHERE k_ele.id_entry = entry.id)) reb_group,
+
+  (SELECT GROUP_CONCAT(keb || ':' ||
+                         (SELECT reb
+                          FROM r_ele
+                          WHERE r_ele.id_entry = entry.id
+                            AND id = k_ele.id_r_ele), ',')
+   FROM k_ele
+   WHERE k_ele.id_entry = entry.id) keb_reb_group,
+       GROUP_CONCAT(DISTINCT gloss.gloss) gloss_group,
+       GROUP_CONCAT(DISTINCT pos.name) pos_group,
+       GROUP_CONCAT(DISTINCT dial.name) dial_group,
+       GROUP_CONCAT(DISTINCT misc.name) misc_group
+FROM entry
+JOIN sense ON sense.id_entry = entry.id
+JOIN gloss ON gloss.id_sense = sense.id
+LEFT JOIN sense_pos ON sense.id = sense_pos.id_sense
+LEFT JOIN pos ON sense_pos.id_pos = pos.id
+LEFT JOIN sense_dial ON sense.id = sense_dial.id_sense
+LEFT JOIN dial ON sense_dial.id_dial = dial.id
+LEFT JOIN sense_misc ON sense.id = sense_misc.id_sense
+LEFT JOIN misc ON sense_misc.id_misc = misc.id
+WHERE entry.id IN
+    (SELECT sense.id_entry
+     FROM sense
+     JOIN gloss ON gloss.id_sense = sense.id
+     WHERE gloss.gloss REGEXP 'test')
+GROUP BY sense.id
+```
+
+## Search in Japanese
+
+```sql
+SELECT entry.id AS entry_id,
+       sense.id AS sense_id,
+
+  (SELECT GROUP_CONCAT(reb)
+   FROM r_ele
+   WHERE r_ele.id_entry = entry.id
+     AND r_ele.id NOT IN
+       (SELECT DISTINCT id_r_ele
+        FROM k_ele
+        WHERE k_ele.id_entry = entry.id)) reb_group,
+
+  (SELECT GROUP_CONCAT(keb || ':' ||
+                         (SELECT reb
+                          FROM r_ele
+                          WHERE r_ele.id_entry = entry.id
+                            AND id = k_ele.id_r_ele), ',')
+   FROM k_ele
+   WHERE k_ele.id_entry = entry.id) keb_reb_group,
+       GROUP_CONCAT(DISTINCT gloss.gloss) gloss_group,
+       GROUP_CONCAT(DISTINCT pos.name) pos_group,
+       GROUP_CONCAT(DISTINCT dial.name) dial_group,
+       GROUP_CONCAT(DISTINCT misc.name) misc_group
+FROM entry
+JOIN sense ON sense.id_entry = entry.id
+JOIN gloss ON gloss.id_sense = sense.id
+LEFT JOIN sense_pos ON sense.id = sense_pos.id_sense
+LEFT JOIN pos ON sense_pos.id_pos = pos.id
+LEFT JOIN sense_dial ON sense.id = sense_dial.id_sense
+LEFT JOIN dial ON sense_dial.id_dial = dial.id
+LEFT JOIN sense_misc ON sense.id = sense_misc.id_sense
+LEFT JOIN misc ON sense_misc.id_misc = misc.id
+JOIN r_ele ON entry.id = r_ele.id_entry
+LEFT JOIN k_ele ON entry.id = k_ele.id_entry
+WHERE (keb REGEXP "ためし"
+       OR reb REGEXP "ためし")
+GROUP BY sense.id
+```
 
 # kanji.db
 
