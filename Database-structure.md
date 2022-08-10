@@ -6,7 +6,7 @@ For more information onto the databases structure you may open sql files in **ed
 
 ## ER Diagram
 
-![ERDiagram](https://raw.githubusercontent.com/odrevet/edict_database/master/doc/Entity%20Relationship%20Diagram-kanji.db.png)
+![ERDiagram](https://raw.githubusercontent.com/odrevet/edict_database/master/doc/ER kanji.png)
 
 ## kanji table primary key
 
