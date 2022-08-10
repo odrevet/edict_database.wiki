@@ -12,7 +12,6 @@ SELECT entry.id AS entry_id,
        (SELECT DISTINCT id_r_ele
         FROM k_ele
         WHERE k_ele.id_entry = entry.id)) reb_group,
-
   (SELECT GROUP_CONCAT(keb || ':' ||
                          (SELECT reb
                           FROM r_ele
@@ -53,7 +52,6 @@ SELECT entry.id AS entry_id,
        (SELECT DISTINCT id_r_ele
         FROM k_ele
         WHERE k_ele.id_entry = entry.id)) reb_group,
-
   (SELECT GROUP_CONCAT(keb || ':' ||
                          (SELECT reb
                           FROM r_ele
