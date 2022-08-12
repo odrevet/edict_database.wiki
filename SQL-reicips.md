@@ -85,7 +85,7 @@ GROUP BY sense.id;
 
 ```sql 
 SELECT character.*, 
-GROUP_CONCAT(DISTINCT kanji_radical.id_radical) as radicals, 
+GROUP_CONCAT(DISTINCT character_radical.id_radical) as radicals, 
 GROUP_CONCAT(DISTINCT on_yomi.reading) AS on_reading, 
 GROUP_CONCAT(DISTINCT kun_yomi.reading) AS kun_reading, 
 GROUP_CONCAT(DISTINCT meaning.content) AS meanings 
