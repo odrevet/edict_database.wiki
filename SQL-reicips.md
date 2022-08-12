@@ -37,7 +37,7 @@ WHERE entry.id IN
      FROM sense
      JOIN gloss ON gloss.id_sense = sense.id
      WHERE gloss.content REGEXP 'test')
-GROUP BY sense.id
+GROUP BY sense.id;
 ```
 
 ## Search in Japanese
@@ -74,9 +74,9 @@ LEFT JOIN sense_misc ON sense.id = sense_misc.id_sense
 LEFT JOIN misc ON sense_misc.id_misc = misc.id
 JOIN r_ele ON entry.id = r_ele.id_entry
 LEFT JOIN k_ele ON entry.id = k_ele.id_entry
-WHERE (keb REGEXP "ためし"
-       OR reb REGEXP "ためし")
-GROUP BY sense.id
+WHERE (keb REGEXP 'ためし'
+       OR reb REGEXP 'ためし')
+GROUP BY sense.id;
 ```
 
 # kanji.db
