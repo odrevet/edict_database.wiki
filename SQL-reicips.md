@@ -84,17 +84,17 @@ GROUP BY sense.id;
 * Radicals, on and kun readings and english meanings for a given kanji
 
 ```sql 
-SELECT kanji.*, 
+SELECT character.*, 
 GROUP_CONCAT(DISTINCT kanji_radical.id_radical) as radicals, 
 GROUP_CONCAT(DISTINCT on_yomi.reading) AS on_reading, 
 GROUP_CONCAT(DISTINCT kun_yomi.reading) AS kun_reading, 
-GROUP_CONCAT(DISTINCT meaning.meaning) AS meanings 
-FROM kanji 
-LEFT JOIN kanji_radical ON kanji.id = kanji_radical.id_kanji 
-LEFT JOIN on_yomi ON kanji.id = on_yomi.id_kanji 
-LEFT JOIN kun_yomi ON kun_yomi.id_kanji = kanji.id 
-LEFT JOIN meaning ON meaning.id_kanji = kanji.id 
-WHERE kanji.id="多" AND meaning.lang="eng";
+GROUP_CONCAT(DISTINCT meaning.content) AS meanings 
+FROM character 
+LEFT JOIN character_radical ON character.id = character_radical.id_kanji 
+LEFT JOIN on_yomi ON character.id = on_yomi.id_character
+LEFT JOIN kun_yomi ON kun_yomi.id_character = kanji.id 
+LEFT JOIN meaning ON meaning.id_character = kanji.id 
+WHERE character.id="多";
 ```
 
 * List all radicals 
@@ -104,7 +104,7 @@ radical is a view of the kanji table, so we can have as many info on radicals as
 For example, we can order by stroke
 
 ```sql 
-SELECT * FROM radical ORDER BY stroke;
+SELECT * FROM radical ORDER BY stroke_count;
 ```
 * Get radical from kanji 
 
@@ -113,8 +113,8 @@ For example, get radicals for the 思 kanji
 ```sql
 SELECT radical.* 
 FROM radical 
-JOIN kanji_radical ON kanji_radical.id_radical = radical.id 
-WHERE kanji_radical.id_kanji="思";
+JOIN character_radical ON character_radical.id_radical = radical.id 
+WHERE character_radical.id_character="思";
 ```
 
 * Get Kanji from radicals
@@ -125,8 +125,8 @@ For more radicals, intersect with as many wished radicals.
 
 ```sql
 SELECT id 
-FROM kanji 
-WHERE id IN(SELECT id_kanji FROM kanji_radical WHERE id_radical = "二" INTERSECT 
-            SELECT id_kanji FROM kanji_radical WHERE id_radical = "女"
+FROM character 
+WHERE id IN(SELECT id_character FROM kanji_radical WHERE id_radical = "二" INTERSECT 
+            SELECT id_character FROM kanji_radical WHERE id_radical = "女"
 );
 ```
