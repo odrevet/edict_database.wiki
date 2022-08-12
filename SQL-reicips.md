@@ -59,7 +59,7 @@ SELECT entry.id AS entry_id,
                             AND id = k_ele.id_r_ele), ',')
    FROM k_ele
    WHERE k_ele.id_entry = entry.id) keb_reb_group,
-       GROUP_CONCAT(DISTINCT gloss.gloss) gloss_group,
+       GROUP_CONCAT(DISTINCT gloss.content) gloss_group,
        GROUP_CONCAT(DISTINCT pos.name) pos_group,
        GROUP_CONCAT(DISTINCT dial.name) dial_group,
        GROUP_CONCAT(DISTINCT misc.name) misc_group
