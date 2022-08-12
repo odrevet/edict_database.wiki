@@ -90,10 +90,10 @@ GROUP_CONCAT(DISTINCT on_yomi.reading) AS on_reading,
 GROUP_CONCAT(DISTINCT kun_yomi.reading) AS kun_reading, 
 GROUP_CONCAT(DISTINCT meaning.content) AS meanings 
 FROM character 
-LEFT JOIN character_radical ON character.id = character_radical.id_kanji 
+LEFT JOIN character_radical ON character.id = character_radical.id_character
 LEFT JOIN on_yomi ON character.id = on_yomi.id_character
-LEFT JOIN kun_yomi ON kun_yomi.id_character = kanji.id 
-LEFT JOIN meaning ON meaning.id_character = kanji.id 
+LEFT JOIN kun_yomi ON kun_yomi.id_character = character.id 
+LEFT JOIN meaning ON meaning.id_character = character.id 
 WHERE character.id="多";
 ```
 
@@ -126,7 +126,7 @@ For more radicals, intersect with as many wished radicals.
 ```sql
 SELECT id 
 FROM character 
-WHERE id IN(SELECT id_character FROM kanji_radical WHERE id_radical = "二" INTERSECT 
-            SELECT id_character FROM kanji_radical WHERE id_radical = "女"
+WHERE id IN(SELECT id_character FROM character_radical WHERE id_radical = "二" INTERSECT 
+            SELECT id_character FROM character_radical WHERE id_radical = "女"
 );
 ```
