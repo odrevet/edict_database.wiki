@@ -1,6 +1,6 @@
 # expression.db
 
-## Search in english 
+## Search in English 
 
 ```sql
 SELECT
