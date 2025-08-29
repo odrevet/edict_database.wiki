@@ -68,7 +68,14 @@ SELECT
   GROUP_CONCAT(DISTINCT pos.name) pos_group,
   GROUP_CONCAT(DISTINCT dial.name) dial_group,
   GROUP_CONCAT(DISTINCT misc.name) misc_group,
-  GROUP_CONCAT(DISTINCT field.name) field_group
+  GROUP_CONCAT(DISTINCT field.name) field_group,
+  GROUP_CONCAT(DISTINCT IFNULL(sense_xref.id_sense, '_')
+                        || '-' ||
+                        IFNULL(sense_xref.keb, '_')
+                        || '-' ||
+                        IFNULL(sense_xref.reb, '_')
+                        || '-' ||
+                        IFNULL(sense_xref.sense_number, '_')) xref_group
 FROM
   entry
   JOIN sense ON sense.id_entry = entry.id
@@ -83,8 +90,9 @@ FROM
   LEFT JOIN field ON sense_field.id_field = field.id
   JOIN r_ele ON entry.id = r_ele.id_entry
   LEFT JOIN k_ele ON entry.id = k_ele.id_entry
+  LEFT JOIN sense_xref on sense.id = sense_xref.id_sense
 WHERE
-  reb = 'リョクトウ'
+  r_ele.reb = 'あんな'
 GROUP BY
   sense.id;
 ```
