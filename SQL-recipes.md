@@ -53,7 +53,7 @@ GROUP BY
 SELECT
     entry.id AS entry_id,
     sense.id AS sense_id,
-    GROUP_CONCAT(IFNULL(k_ele.keb || ':', '') || r_ele.reb) keb_reb_group,
+    GROUP_CONCAT(DISTINCT COALESCE(k_ele.keb || ':', '') || r_ele.reb) keb_reb_group,
     GROUP_CONCAT(DISTINCT gloss.content) AS gloss_group,
     GROUP_CONCAT(DISTINCT pos.name) AS pos_group,
     GROUP_CONCAT(DISTINCT dial.name) AS dial_group,
