@@ -77,7 +77,16 @@ SELECT
         THEN sense_xref.keb
       ELSE NULL
     END
-  ) xref_group
+  ) xref_group,
+  GROUP_CONCAT(DISTINCT 
+    CASE 
+      WHEN sense_ant.reb IS NOT NULL 
+        THEN sense_ant.keb || ':' || sense_ant.reb
+      WHEN sense_ant.keb IS NOT NULL 
+        THEN sense_ant.keb
+      ELSE NULL
+    END
+  ) ant_group
 FROM
   entry
 JOIN sense ON sense.id_entry = entry.id
