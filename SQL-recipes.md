@@ -75,7 +75,14 @@ SELECT
                         || '-' ||
                         IFNULL(sense_xref.reb, '_')
                         || '-' ||
-                        IFNULL(sense_xref.sense_number, '_')) xref_group
+                        IFNULL(sense_xref.sense_number, '_')) xref_group,
+  GROUP_CONCAT(DISTINCT IFNULL(sense_ant.id_sense, '_')
+                        || '-' ||
+                        IFNULL(sense_ant.keb, '_')
+                        || '-' ||
+                        IFNULL(sense_ant.reb, '_')
+                        || '-' ||
+                        IFNULL(sense_ant.sense_number, '_')) ant_group
 FROM
   entry
   JOIN sense ON sense.id_entry = entry.id
@@ -91,8 +98,9 @@ FROM
   JOIN r_ele ON entry.id = r_ele.id_entry
   LEFT JOIN k_ele ON entry.id = k_ele.id_entry
   LEFT JOIN sense_xref on sense.id = sense_xref.id_sense
+  LEFT JOIN sense_ant on sense.id = sense_ant.id_sense
 WHERE
-  r_ele.reb = 'あんな'
+  r_ele.reb = 'あがる'
 GROUP BY
   sense.id;
 ```
