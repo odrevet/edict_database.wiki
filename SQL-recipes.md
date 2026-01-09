@@ -49,6 +49,11 @@ GROUP BY
 
 ## Search in Japanese
 
+In edict an entry has reference to a reading element (r_ele) and eventually a kanji element (k_ele)
+In the database this translate to a join from table entry to table `k_ele` and `r_ele`. 
+
+If the search term is only kanji it should be searching into `k_ele.keb`. For example `WHERE k_ele.keb = '辞典'`
+
 ```sql
 SELECT
     entry.id AS entry_id,
